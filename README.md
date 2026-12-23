@@ -29,10 +29,11 @@ Troca qual placa de vídeo alimenta a tela do notebook, **sem reiniciar**. As du
 
 ## Requisitos
 
-- [G-Helper](https://github.com/seerge/g-helper) aberto, em modo **Padrão** e com os atalhos ativos (sem `skip_hotkeys`). É ele quem liga e desliga a placa dedicada.
+- [G-Helper](https://github.com/seerge/g-helper) ([baixar](https://github.com/seerge/g-helper/releases/latest/download/GHelper.exe)) aberto, em modo **Padrão** e com os atalhos ativos (sem `skip_hotkeys`). É ele quem liga e desliga a placa dedicada.
 - Notebook ASUS com **NVIDIA Advanced Optimus** (MUX dinâmico).
 - NVIDIA App instalado.
 - Windows 11 com .NET Framework 4.8, que já vem no sistema.
+- .NET 10 Desktop Runtime, exigido pelo G-Helper ([requisitos oficiais](https://github.com/seerge/g-helper/wiki/Requirements)).
 
 ## Onde foi testado
 
@@ -67,9 +68,33 @@ Não há garantia de que funcione. No mínimo, é preciso ajustar no código:
 - `PAINEL`: o modelo da tela interna. Para ver o seu: `Get-PnpDevice -Class Monitor -PresentOnly`.
 - `HZ_IGPU` e `HZ_DGPU`: as taxas de atualização que a sua tela aceita.
 
-## Compilar
+## Baixar e instalar
 
-Usa o compilador que já vem no Windows. No PowerShell, dentro da pasta:
+**G-Helper oficial:** [baixar GHelper.exe](https://github.com/seerge/g-helper/releases/latest/download/GHelper.exe) · [todas as versões](https://github.com/seerge/g-helper/releases) · [site](https://g-helper.com)
+
+### Tudo de uma vez
+
+Cole no PowerShell. Ele cria a pasta `MuxTroca` no seu usuário, baixa o G-Helper do endereço oficial, baixa o código daqui e compila com o compilador que já vem no Windows:
+
+```powershell
+$ProgressPreference = 'SilentlyContinue'
+New-Item -ItemType Directory -Force "$HOME\MuxTroca" | Out-Null
+Set-Location "$HOME\MuxTroca"
+Invoke-WebRequest -UseBasicParsing https://github.com/seerge/g-helper/releases/latest/download/GHelper.exe -OutFile GHelper.exe
+Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/Rhuan-4lx/MuxTroca/main/MuxTroca.cs -OutFile MuxTroca.cs
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /platform:x64 /target:winexe /r:System.Management.dll /out:MuxTroca.exe MuxTroca.cs
+```
+
+Já tem o G-Helper? Apague a linha do `GHelper.exe`. O comando só baixa e compila, não abre nada. Depois:
+
+1. Abra o `GHelper.exe` e deixe em **Padrão**. Na primeira vez, ele pode pedir para instalar o [.NET 10 Desktop Runtime](https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe), da Microsoft.
+2. Abra o `MuxTroca.exe`.
+
+Para atualizar o MuxTroca, clique com o botão direito no ícone "M" → **Sair** e rode o comando de novo.
+
+### Só compilar
+
+Se você já baixou o código, no PowerShell, dentro da pasta:
 
 ```powershell
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /platform:x64 /target:winexe /r:System.Management.dll /out:MuxTroca.exe MuxTroca.cs
