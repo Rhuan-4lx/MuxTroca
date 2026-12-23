@@ -2,7 +2,21 @@
 
 Troca qual placa de vídeo alimenta a tela do notebook, **sem reiniciar**. As duas placas continuam ligadas, como tirar o cabo do monitor da placa-mãe e colocar na placa de vídeo. É um complemento para o [G-Helper](https://github.com/seerge/g-helper), que é **obrigatório**.
 
-> **English:** switches the laptop's internal display between the iGPU and the NVIDIA dGPU without a reboot, using NVIDIA Advanced Optimus. It is an unofficial companion to [G-Helper](https://github.com/seerge/g-helper), which is **required** and must be running in Standard mode. Tested on a single machine only: ASUS ROG Strix G713PV. To switch, create a shortcut to `MuxTroca.exe alternar` (suggested key: Ctrl+Shift+F10). The user interface is in Portuguese.
+> **English:** switches the laptop's internal display between the iGPU and the NVIDIA dGPU without a reboot, using NVIDIA Advanced Optimus. The usual MUX switch (Ultimate mode) needs a restart every time; this does not. It also gives you control over when the dGPU turns off on battery, instead of cutting it the moment you unplug. It is an unofficial companion to [G-Helper](https://github.com/seerge/g-helper), which is **required** and must be running in Standard mode. Tested on a single machine only: ASUS ROG Strix G713PV. To switch, create a shortcut to `MuxTroca.exe alternar` (suggested key: Ctrl+Shift+F10). The user interface is in Portuguese.
+
+## Que problema isso resolve
+
+**1. Trocar o MUX exigia reiniciar.** Para ligar a tela direto na placa dedicada, o modo Ultimate muda o MUX pelo firmware, e isso só vale depois de reiniciar o notebook. Para voltar, reinicia de novo. Não faz sentido fechar tudo só para mudar por onde a imagem sai. O MuxTroca usa o MUX dinâmico (NVIDIA Advanced Optimus): aperta o atalho, a tela pisca e pronto, com os programas abertos.
+
+**2. O modo Otimizado decide por você.** Ele desliga a dedicada assim que você sai da tomada. Antes, só confere se ela está com mais de 10% de uso naquele instante, então um programa aberto e parado nela pode fechar ou travar. Com o MuxTroca, o controle fica na sua mão:
+
+| | Otimizado | MuxTroca |
+|---|---|---|
+| Quando desliga a dedicada | Ao sair da tomada | Na bateria, depois de 60 segundos sem nenhum programa nela |
+| Programa aberto, mas parado, na dedicada | Pode ser cortado | A placa continua ligada |
+| Tela na dedicada pelo MUX dinâmico | Não percebe e pode cortar a placa | Nunca desliga com a tela nela |
+| Qual placa usa a tela | Não controla | Você escolhe, pelo atalho |
+| Religar na bateria | Mudando o modo no G-Helper | Pelo mesmo atalho, com confirmação |
 
 ## O que faz
 
